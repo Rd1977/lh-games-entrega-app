@@ -1,0 +1,35 @@
+﻿<div style="padding:16px; max-width: 600px;">
+  <h2>{{ titulo }}</h2>
+
+  <div style="display:flex; flex-direction:column; gap:12px; margin-top:12px;">
+    <label>
+      Produto:
+      <input type="text" [(ngModel)]="produto.produto" name="produto" />
+    </label>
+
+    <label>
+      Descrição:
+      <input type="text" [(ngModel)]="produto.descricao" name="descricao" />
+    </label>
+
+    <label>
+      Foto (ex: jogo1.png):
+      <input type="text" [(ngModel)]="produto.foto" name="foto" />
+    </label>
+
+    <label>
+      Preço:
+      <input type="number" [(ngModel)]="produto.preco" name="preco" />
+    </label>
+
+    <div *ngIf="produto.foto" style="margin-top:8px;">
+      <p>Prévia:</p>
+      <img [src]="'/assets/img/' + produto.foto" width="120" />
+    </div>
+
+    <div style="display:flex; gap:10px; margin-top:12px;">
+      <button (click)="salvar()">Salvar</button>
+      <button (click)="cancelar()">Cancelar</button>
+    </div>
+  </div>
+</div>
